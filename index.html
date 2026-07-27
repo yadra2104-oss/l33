@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Постійний електричний струм · ЕРС · Закон Ома для повного кола — інтерактивний урок фізики</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#edf1f6; --grid:#dde6f0; --grid2:#c9d7e7;
+  --ink:#0f2440; --ink-soft:#41597a; --line:#b9c8da;
+  --copper:#e07a12; --copper-deep:#b45f07; --copper-light:#ffd9a3; --copper-pale:#fff1dd;
+  --blue:#0e6fd8; --cyan:#0e98b4; --cyan-light:#8fe3f2;
+  --red:#d92b2b; --green:#1f9d55;
+  --dark:#0d1b2e; --dark2:#122档;
+  --dark2:#132档;
+  --dark2:#13253d; --dark3:#0a1626; --panel-line:#2a4060;
+  --disp:'Unbounded',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  --shadow:6px 6px 0 rgba(15,36,64,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--ink); background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px;
+  background-attachment:fixed;
+  line-height:1.6; overflow-x:hidden;
+}
+::selection{background:var(--copper); color:#fff}
+
+/* ---------- ambient layer ---------- */
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb span{position:absolute;font-family:var(--mono);font-weight:700;color:var(--ink);opacity:.05;animation:ambFloat 16s ease-in-out infinite alternate}
+.amb .a1{font-size:150px;left:4%;top:12%}
+.amb .a2{font-size:120px;right:6%;top:26%;animation-delay:-4s}
+.amb .a3{font-size:110px;left:9%;bottom:16%;animation-delay:-8s}
+.amb .a4{font-size:140px;right:10%;bottom:8%;animation-delay:-12s}
+.amb .a5{font-size:90px;left:46%;top:4%;animation-delay:-6s}
+@keyframes ambFloat{from{transform:translateY(-18px) rotate(-4deg)}to{transform:translateY(22px) rotate(5deg)}}
+.rail{position:fixed;left:22px;top:0;bottom:0;width:3px;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,var(--copper) 0 10px,transparent 10px 22px);
+  opacity:.35;animation:railFlow 1.4s linear infinite}
+@keyframes railFlow{to{background-position:0 22px}}
+main,header,footer,.ticker{position:relative;z-index:1}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;
+  padding:10px 26px;background:var(--paper);border-bottom:2px solid var(--ink);transition:box-shadow .3s}
+.topbar.scrolled{box-shadow:0 6px 18px rgba(15,36,64,.14)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:.95rem;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.brand .bolt{display:grid;place-items:center;width:32px;height:32px;background:var(--copper);color:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1rem}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{font-family:var(--mono);font-size:.78rem;text-decoration:none;color:var(--ink-soft);padding:7px 11px;border:2px solid transparent;transition:.2s}
+.nav-links a b{color:var(--copper-deep);font-weight:700}
+.nav-links a:hover{border-color:var(--ink);background:#fff;color:var(--ink);box-shadow:3px 3px 0 rgba(15,36,64,.18);transform:translate(-1px,-1px)}
+
+/* ---------- hero ---------- */
+.hero{max-width:1160px;margin:0 auto;padding:64px 26px 46px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.kickers{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 12px;border:2px solid var(--ink);background:#fff;box-shadow:3px 3px 0 rgba(15,36,64,.16)}
+.chip.copper{background:var(--copper);color:#fff}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.04;letter-spacing:-.01em;text-transform:uppercase}
+h1 .zap{text-decoration:underline wavy var(--copper) 3px;text-underline-offset:9px}
+.hero-sub{margin-top:22px;font-family:var(--mono);font-size:.95rem;color:var(--ink-soft)}
+.hero-sub b{color:var(--copper-deep)}
+.teacher{margin-top:26px;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:14px 18px;max-width:430px;transition:.25s}
+.teacher:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 rgba(15,36,64,.16)}
+.teacher .ava{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--copper-light);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:1rem;border:3px solid var(--copper)}
+.teacher small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.teacher strong{font-size:1rem;line-height:1.3}
+.spec{margin-top:22px;display:flex;flex-wrap:wrap;border:2px solid var(--ink);background:var(--ink);color:var(--copper-light);font-family:var(--mono);font-size:.74rem;max-width:520px}
+.spec span{padding:8px 14px;border-right:1px dashed var(--panel-line)}
+.spec span:last-child{border-right:none}
+.spec b{color:#fff}
+.scroll-hint{margin-top:26px;font-family:var(--mono);font-size:.75rem;color:var(--ink-soft);animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px)}}
+
+.hero-circuit{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 18px 12px}
+.hero-circuit figcaption{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sticker{position:absolute;top:-20px;right:-14px;transform:rotate(4deg);background:var(--dark);color:var(--copper-light);
+  font-family:var(--mono);font-weight:700;font-size:1rem;padding:10px 16px;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(15,36,64,.3);animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(4deg) translateY(-8px)}}
+.sw-hint{cursor:pointer}
+.e-flow{stroke-dasharray:2 15;stroke-linecap:round;animation:dashflow 2.6s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:170}}
+.bulb-glow{animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
+@keyframes pulse{50%{opacity:.35}}
+#heroCircuit .lever{transform-box:view-box;transform-origin:230px 60px;transition:transform .35s cubic-bezier(.5,1.6,.5,1)}
+#heroCircuit.open .lever{transform:rotate(-34deg)}
+#heroCircuit.open .e-flow{animation-play-state:paused;opacity:.15}
+#heroCircuit.open .bulb-glow{opacity:0;animation:none}
+
+/* ---------- ticker ---------- */
+.ticker{overflow:hidden;border-block:2px solid var(--ink);background:var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker-track span{font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--copper-light);padding:11px 0;white-space:nowrap}
+.ticker-track em{font-style:normal;color:var(--cyan-light);padding:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{max-width:1120px;margin:0 auto;padding:78px 26px;scroll-margin-top:86px}
+.sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:14px}
+.sec-num{font-family:var(--disp);font-weight:900;font-size:clamp(2.6rem,6vw,4.2rem);color:transparent;-webkit-text-stroke:2px var(--copper);line-height:1}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.35rem,3vw,2.1rem);text-transform:uppercase;letter-spacing:.01em}
+.sec-rule{flex:1;height:3px;min-width:40px;background:repeating-linear-gradient(90deg,var(--copper) 0 12px,transparent 12px 22px);animation:railFlowX 1.2s linear infinite;align-self:center}
+@keyframes railFlowX{to{background-position:22px 0}}
+.lead{color:var(--ink-soft);max-width:64ch;margin-bottom:30px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.def{background:#fff;border:2px solid var(--ink);border-left:9px solid var(--copper);box-shadow:var(--shadow);padding:18px 22px;margin-bottom:22px;transition:.25s}
+.def:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 rgba(15,36,64,.16)}
+.def h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-deep);margin-bottom:8px}
+.def p{font-size:.98rem}
+.def .formula-inline{font-family:var(--mono);font-weight:700;background:var(--copper-pale);border:1px solid var(--copper);padding:1px 8px;white-space:nowrap}
+.warn{background:#fff4f4;border:2px solid var(--red);border-left:9px solid var(--red);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:22px}
+.warn h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.note{font-size:.85rem;color:var(--ink-soft)}
+
+.lab{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);margin-bottom:26px}
+.lab-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:2px solid var(--ink);background:var(--copper-pale)}
+.lab-tag{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;background:var(--ink);color:var(--copper-light);padding:4px 9px}
+.lab-head strong{font-size:.95rem}
+.lab-body{padding:20px}
+.btn{font-family:var(--body);font-weight:700;font-size:.88rem;border:2px solid var(--ink);background:#fff;color:var(--ink);
+  padding:10px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn.copper{background:var(--copper);color:#fff}
+.btn.dark{background:var(--ink);color:var(--copper-light)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
+.field-arrows{opacity:0;transition:opacity .5s}
+.on .field-arrows{opacity:1}
+.state-chip{font-family:var(--mono);font-size:.75rem;padding:6px 12px;border:2px solid var(--ink);background:#fff}
+.state-chip.live{background:var(--green);color:#fff;border-color:var(--ink)}
+
+/* analogy */
+.analogy{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.analogy .eq{align-self:center;font-family:var(--disp);font-weight:900;font-size:2rem;color:var(--copper)}
+.acard{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:14px;text-align:center}
+.acard figcaption{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);margin-top:8px}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow-slow{animation-duration:4.5s}
+
+/* big formula + tooltips */
+.big-formula{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--dark);border:2px solid var(--ink);
+  box-shadow:var(--shadow);padding:26px 20px;margin:8px 0 26px;flex-wrap:wrap}
+.big-formula .sym{font-family:var(--mono);font-weight:700;font-size:clamp(1.6rem,4.4vw,2.6rem);color:var(--copper-light);
+  border-bottom:3px dotted var(--cyan);cursor:help;position:relative;padding:0 4px;transition:.2s}
+.big-formula .sym:hover{color:#fff;transform:translateY(-4px)}
+.big-formula .op{font-family:var(--mono);font-size:clamp(1.4rem,3.6vw,2.2rem);color:var(--cyan-light)}
+.big-formula .frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.big-formula .frac .den{border-top:3px solid var(--copper-light);padding-top:4px}
+.big-formula .sym::after{content:attr(data-tip);position:absolute;bottom:120%;left:50%;transform:translateX(-50%) translateY(6px);
+  background:#fff;color:var(--ink);border:2px solid var(--ink);font-family:var(--body);font-weight:600;font-size:.78rem;
+  padding:6px 10px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;box-shadow:3px 3px 0 rgba(0,0,0,.3);z-index:5}
+.big-formula .sym:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+.legend span{font-family:var(--mono);font-size:.76rem;border:2px solid var(--ink);background:#fff;padding:6px 12px;box-shadow:3px 3px 0 rgba(15,36,64,.14)}
+.legend b{color:var(--copper-deep)}
+
+/* ---------- simulator (dark) ---------- */
+.sim-panel{background:var(--dark);border:2px solid var(--ink);box-shadow:10px 10px 0 rgba(15,36,64,.2);color:#dfe9f6;padding:26px;transition:border-color .3s}
+.sim-panel.short{border-color:var(--red)}
+.sim-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:start}
+.sim-circuit-wrap{background:var(--dark3);border:1px solid var(--panel-line);padding:14px}
+.sim-circuit-wrap svg{display:block;width:100%;height:auto}
+.wire{stroke:var(--copper);stroke-width:4;fill:none;stroke-linecap:round;transition:stroke .3s}
+.short .wire{stroke:#ff5a5a;filter:drop-shadow(0 0 6px rgba(255,90,90,.9))}
+.simLever{transform-box:view-box;transform-origin:330px 350px;transition:transform .35s cubic-bezier(.5,1.6,.5,1)}
+.open .simLever{transform:rotate(34deg)}
+.spark{opacity:0;transition:opacity .2s}
+.short .spark{opacity:1;animation:blink .45s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.sim-state{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.mode-chip{font-family:var(--mono);font-size:.78rem;font-weight:700;padding:7px 14px;border:2px solid var(--cyan)}
+.mode-chip.ok{color:var(--cyan-light)}
+.mode-chip.bad{border-color:var(--red);color:#ffb3b3;animation:blink 1s steps(2) infinite}
+.mode-chip.off{border-color:var(--panel-line);color:#8fa5c2}
+.sim-alert{display:none;margin-top:14px;background:#3a0d0d;border:2px solid var(--red);color:#ffd6d6;padding:12px 16px;font-size:.9rem}
+.sim-alert.show{display:block}
+.sim-alert b{color:#fff}
+.ctrl{margin-bottom:18px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.8rem;margin-bottom:8px;color:#a9bdd8}
+.ctrl label b{color:var(--copper-light);font-size:1rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--panel-line)}
+input[type=range]::-moz-range-track{height:6px;background:var(--panel-line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;background:var(--copper);border:2px solid #fff;box-shadow:0 0 0 2px var(--ink);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:0;background:var(--copper);border:2px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.2)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.preset{font-family:var(--mono);font-size:.72rem;padding:7px 11px;background:var(--dark2);color:var(--cyan-light);border:1px solid var(--panel-line);cursor:pointer;transition:.2s}
+.preset:hover{border-color:var(--cyan);transform:translateY(-2px);background:var(--dark3)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.tile{background:var(--dark3);border:1px solid var(--panel-line);padding:12px 14px;transition:.2s}
+.tile:hover{border-color:var(--copper);transform:translateY(-2px)}
+.tile small{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#7f95b4;margin-bottom:4px}
+.tile .val{font-family:var(--mono);font-weight:700;font-size:1.45rem;color:var(--copper-light)}
+.tile .val.cyan{color:var(--cyan-light)}
+.tile .val i{font-style:normal;font-size:.8rem;color:#7f95b4;margin-left:4px}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.gauge{background:var(--dark3);border:1px solid var(--panel-line);padding:10px 12px 6px;text-align:center}
+.gauge small{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#7f95b4}
+.gauge .gscale{font-family:var(--mono);font-size:.66rem;color:var(--cyan-light)}
+.needle{transform-box:view-box;transform-origin:60px 62px;transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+.graph-wrap{background:var(--dark3);border:1px solid var(--panel-line);padding:10px}
+.graph-wrap p{font-family:var(--mono);font-size:.68rem;color:#7f95b4;margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
+#uiGraph{width:100%;height:210px;display:block}
+
+/* ---------- safety ---------- */
+.rtable{display:grid;gap:10px;margin-bottom:24px}
+.rrow{display:grid;grid-template-columns:220px 1fr auto;gap:14px;align-items:center;background:#fff;border:2px solid var(--ink);padding:10px 16px;box-shadow:4px 4px 0 rgba(15,36,64,.12)}
+.rrow .bar{height:12px;background:var(--grid);border:1px solid var(--line);position:relative;overflow:hidden}
+.rrow .bar i{position:absolute;inset:0;right:auto;background:repeating-linear-gradient(45deg,var(--copper) 0 8px,var(--copper-deep) 8px 16px)}
+.rrow b{font-family:var(--mono);font-size:.85rem}
+.effects{list-style:none;margin:0 0 26px}
+.effects li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.effects .ma{font-family:var(--mono);font-weight:700;min-width:110px}
+.body-sim{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.cond-btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.cond{font-family:var(--mono);font-size:.74rem;padding:8px 12px;border:2px solid var(--ink);background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.cond.active{background:var(--ink);color:var(--copper-light)}
+.cond:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.verdict{border:2px solid var(--ink);padding:16px 18px;box-shadow:var(--shadow);transition:background .3s}
+.verdict .big{font-family:var(--mono);font-weight:700;font-size:2rem}
+.verdict p{font-size:.9rem;margin-top:6px}
+.v-safe{background:#e5f6ec}.v-feel{background:#f4f9dc}.v-pain{background:#fff0d9}.v-danger{background:#ffe3d9}.v-fatal{background:#ffd7d7}
+.ecg-box{margin-top:16px;background:var(--dark);border:2px solid var(--ink);padding:8px 4px;overflow:hidden}
+.ecg-move{animation:ecgScroll var(--ecg-dur,2.2s) linear infinite}
+@keyframes ecgScroll{to{transform:translateX(-300px)}}
+
+/* ---------- medicine accordion ---------- */
+.acc{display:grid;gap:14px}
+.acc-item{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);transition:.2s}
+.acc-item:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(15,36,64,.16)}
+.acc-head{width:100%;display:flex;align-items:center;gap:16px;padding:16px 20px;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--body)}
+.acc-head .n{font-family:var(--disp);font-weight:900;font-size:1.3rem;color:transparent;-webkit-text-stroke:1.6px var(--copper)}
+.acc-head .t{font-weight:700;font-size:1.02rem;flex:1}
+.acc-head .tag{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:2px solid var(--ink)}
+.tag.proc{background:var(--cyan-light)} .tag.emerg{background:#ffb3b3} .tag.diag{background:var(--copper-light)} .tag.safe{background:#c9ecd8} .tag.phys{background:#d9d2ff}
+.acc-head .plus{font-family:var(--mono);font-size:1.4rem;font-weight:700;color:var(--copper-deep);transition:transform .3s}
+.acc-item.open .plus{transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-body{padding:0 20px 20px 66px;font-size:.95rem;color:var(--ink-soft)}
+.acc-body .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acc-body .stats span{font-family:var(--mono);font-size:.72rem;font-weight:700;background:var(--ink);color:var(--copper-light);padding:5px 10px}
+
+/* ---------- quiz ---------- */
+.quiz{background:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);max-width:760px;margin:0 auto}
+.quiz-top{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:2px solid var(--ink);background:var(--copper-pale)}
+.dots{display:flex;gap:7px}
+.dot{width:13px;height:13px;border:2px solid var(--ink);background:#fff;transition:.3s}
+.dot.done{background:var(--green)} .dot.fail{background:var(--red)} .dot.cur{background:var(--copper);transform:scale(1.25)}
+.q-count{margin-left:auto;font-family:var(--mono);font-size:.78rem;color:var(--ink-soft)}
+.quiz-body{padding:26px}
+.q-text{font-size:1.12rem;font-weight:700;margin-bottom:20px;line-height:1.45}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;font-family:var(--body);font-size:.95rem;padding:13px 16px;border:2px solid var(--ink);background:#fff;cursor:pointer;transition:.15s;box-shadow:3px 3px 0 rgba(15,36,64,.14)}
+.opt:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(15,36,64,.2);background:var(--copper-pale)}
+.opt .key{font-family:var(--mono);font-weight:700;border:2px solid var(--ink);width:28px;height:28px;display:grid;place-items:center;flex:0 0 auto}
+.opt.ok{background:#dff3e7;border-color:var(--green);box-shadow:3px 3px 0 var(--green)}
+.opt.bad{background:#ffe1e1;border-color:var(--red);box-shadow:3px 3px 0 var(--red);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.expl{display:none;margin-top:18px;padding:14px 16px;border:2px dashed var(--ink);background:var(--paper);font-size:.92rem}
+.expl.show{display:block}
+.expl b{color:var(--copper-deep)}
+.quiz-foot{display:flex;justify-content:flex-end;padding:0 26px 24px}
+.result{text-align:center;padding:14px 0 6px}
+.result .score{font-family:var(--disp);font-weight:900;font-size:3.4rem;color:var(--copper-deep)}
+.result .grade{font-family:var(--mono);font-size:1rem;margin:8px 0 18px}
+
+/* ---------- formula band & footer ---------- */
+.fband{background:var(--ink);border-block:2px solid var(--ink);padding:52px 26px}
+.fband h2{color:#fff;text-align:left;max-width:1120px;margin:0 auto 24px}
+.fband h2 em{font-style:normal;color:var(--copper-light)}
+.fchips{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px}
+.fchip{background:var(--dark2);border:2px solid var(--copper);padding:14px 20px;transition:.2s;cursor:default}
+.fchip:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.fchip .f{font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--copper-light)}
+.fchip small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#8fa5c2;margin-top:5px}
+footer{background:var(--dark);color:#a9bdd8;padding:46px 26px 26px}
+.foot-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:34px}
+.foot-grid h4{font-family:var(--disp);color:#fff;font-size:1rem;margin-bottom:10px}
+.foot-grid a{color:var(--cyan-light);text-decoration:none;display:block;padding:4px 0;font-size:.9rem}
+.foot-grid a:hover{color:#fff;text-decoration:underline wavy var(--copper) 2px}
+.foot-bottom{max-width:1120px;margin:34px auto 0;padding-top:18px;border-top:1px dashed var(--panel-line);font-family:var(--mono);font-size:.72rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){.rail{display:none}}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:44px}
+  .sim-grid,.cols,.analogy,.body-sim{grid-template-columns:1fr}
+  .analogy .eq{display:none}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .rrow{grid-template-columns:1fr;gap:6px}
+  .tiles,.gauges{grid-template-columns:1fr 1fr}
+  .acc-body{padding-left:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="amb" aria-hidden="true">
+  <span class="a1">+</span><span class="a2">−</span><span class="a3">e⁻</span><span class="a4">Ω</span><span class="a5">ε</span>
+</div>
+<div class="rail" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top"><span class="bolt">⚡</span> ФІЗИКА · МЕДКОЛЕДЖ</a>
+  <nav class="nav-links">
+    <a href="#s1"><b>01</b> Теорія</a>
+    <a href="#s4"><b>04</b> Симулятор</a>
+    <a href="#s5"><b>05</b> Безпека</a>
+    <a href="#s6"><b>06</b> Медицина</a>
+    <a href="#s7"><b>07</b> Тест</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ======================= HERO ======================= -->
+<div class="hero">
+  <div class="reveal in">
+    <div class="kickers">
+      <span class="chip copper">Інтерактивний урок</span>
+      <span class="chip">Фізика і астрономія</span>
+      <span class="chip">1 курс · медичний коледж</span>
+    </div>
+    <h1>Постійний<br>електричний <span class="zap">струм</span></h1>
+    <p class="hero-sub">Електрорушійна сила <b>ε</b> · Закон Ома для повного кола <b>I = ε / (R + r)</b></p>
+    <div class="teacher">
+      <div class="ava">РА</div>
+      <div>
+        <small>Урок підготував</small>
+        <strong>Анікушин Роман Сергійович</strong>
+        <small>викладач фізики і астрономії</small>
+      </div>
+    </div>
+    <div class="spec">
+      <span>Розділ: <b>Постійний струм</b></span>
+      <span>Формул: <b>6</b></span>
+      <span>Симулятор: <b>LIVE</b></span>
+      <span>Тест: <b>6 запитань</b></span>
+    </div>
+    <p class="scroll-hint">▼ гортайте — схема нижче вже «під напругою»</p>
+  </div>
+
+  <figure class="hero-circuit reveal in" style="--d:.15s">
+    <div class="sticker">I = ε ⁄ (R + r)</div>
+    <svg id="heroCircuit" viewBox="0 0 540 380" role="img" aria-label="Просте електричне коло з джерелом, лампою, амперметром і ключем">
+      <!-- wires -->
+      <g stroke="#0f2440" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M90 60 H230"/><path d="M310 60 H450"/>
+        <path d="M450 60 V160"/><path d="M450 220 V320"/>
+        <path d="M450 320 H300"/><path d="M240 320 H90"/>
+        <path d="M90 60 V165"/><path d="M90 185 V320"/>
+      </g>
+      <!-- electron flow -->
+      <path class="e-flow" d="M90 60 H450 V320 H90 Z" fill="none" stroke="#0e6fd8" stroke-width="6" opacity=".85"/>
+      <!-- battery -->
+      <line x1="66" y1="165" x2="114" y2="165" stroke="#e07a12" stroke-width="5"/>
+      <line x1="78" y1="185" x2="102" y2="185" stroke="#0f2440" stroke-width="9"/>
+      <text x="122" y="160" font-family="IBM Plex Mono" font-size="18" font-weight="700" fill="#b45f07">+</text>
+      <text x="122" y="196" font-family="IBM Plex Mono" font-size="20" font-weight="700" fill="#0f2440">−</text>
+      <text x="26" y="182" font-family="IBM Plex Mono" font-size="20" font-weight="700" fill="#b45f07">ε</text>
+      <!-- switch -->
+      <g class="sw-hint" id="heroSwitch">
+        <circle cx="230" cy="60" r="6" fill="#0f2440"/><circle cx="310" cy="60" r="6" fill="#0f2440"/>
+        <line class="lever" x1="230" y1="60" x2="308" y2="60" stroke="#e07a12" stroke-width="6" stroke-linecap="round"/>
+        <text x="252" y="34" font-family="IBM Plex Mono" font-size="16" font-weight="700" fill="#0f2440">K</text>
+        <rect x="215" y="20" width="115" height="60" fill="transparent"/>
+      </g>
+      <!-- bulb -->
+      <circle class="bulb-glow" cx="450" cy="190" r="42" fill="#ffd9a3" opacity=".7"/>
+      <circle cx="450" cy="190" r="27" fill="#fff" stroke="#0f2440" stroke-width="4"/>
+      <path d="M433 173 L467 207 M467 173 L433 207" stroke="#0f2440" stroke-width="3"/>
+      <text x="492" y="196" font-family="IBM Plex Mono" font-size="15" fill="#41597a">R</text>
+      <!-- ammeter -->
+      <circle cx="270" cy="320" r="25" fill="#fff" stroke="#0f2440" stroke-width="4"/>
+      <text x="270" y="328" text-anchor="middle" font-family="IBM Plex Mono" font-size="20" font-weight="700" fill="#0f2440">A</text>
+      <!-- current direction -->
+      <path d="M370 52 l14 8 -14 8" fill="none" stroke="#b45f07" stroke-width="3"/>
+      <text x="352" y="42" font-family="IBM Plex Mono" font-size="14" font-weight="700" fill="#b45f07">I</text>
+    </svg>
+    <figcaption><span>Рис. 1 — Просте повне коло</span><span>👆 клацніть ключ K</span></figcaption>
+  </figure>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Сила струму I = q ⁄ t <em>⚡</em> ЕРС ε = A ⁄ q <em>⚡</em> Закон Ома для повного кола I = ε ⁄ (R + r) <em>⚡</em> Напруга на клемах U = ε − I·r <em>⚡</em> Струм короткого замикання I<sub>кз</sub> = ε ⁄ r <em>⚡</em> Потужність P = I²·R <em>⚡</em> Безпека: 100 мА — смертельно <em>⚡</em> </span>
+  </div>
+</div>
+
+<!-- ======================= 01 СТРУМ ======================= -->
+<section id="s1">
+  <div class="sec-head reveal"><span class="sec-num">01</span><h2>Що таке електричний струм?</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Лікар працює з «живою електрикою» щодня: ЕКГ, дефібрилятор, електрофорез. Почнемо з основ — що взагалі тече в провіднику.</p>
+
+  <div class="cols">
+    <div>
+      <div class="def reveal">
+        <h3>Означення</h3>
+        <p><b>Електричний струм</b> — це <i>впорядкований (напрямлений) рух</i> заряджених частинок. У металах носії — електрони, у розчинах електролітів (і в організмі!) — іони Na⁺, K⁺, Cl⁻.</p>
+      </div>
+      <div class="def reveal" style="--d:.1s">
+        <h3>Умови існування струму</h3>
+        <p>1️⃣ наявність <b>вільних зарядів</b>;<br>2️⃣ наявність <b>електричного поля</b>, що діє на ці заряди;<br>3️⃣ <b>замкнене коло</b> для постійного струму.</p>
+      </div>
+      <div class="warn reveal" style="--d:.2s">
+        <h3>⚠ Історична домовленість</h3>
+        <p>За напрям струму прийнято рух <b>додатних</b> зарядів: від «+» до «−». Електрони насправді рухаються <b>назустріч</b> — від «−» до «+». Це не помилка, а домовленість, введена до відкриття електрона.</p>
+      </div>
+    </div>
+
+    <div class="lab reveal" style="--d:.15s">
+      <div class="lab-head"><span class="lab-tag">ЛАБ 1.1</span><strong>Дрейф електронів у провіднику</strong></div>
+      <div class="lab-body">
+        <svg id="driftSvg" viewBox="0 0 520 150" style="width:100%;display:block">
+          <rect x="10" y="15" width="500" height="120" fill="#eaf1f9" stroke="#0f2440" stroke-width="2"/>
+          <rect class="plate-n" x="10" y="15" width="14" height="120" fill="#0e6fd8" opacity="0" style="transition:opacity .5s"/>
+          <rect class="plate-p" x="496" y="15" width="14" height="120" fill="#d92b2b" opacity="0" style="transition:opacity .5s"/>
+          <g class="field-arrows" stroke="#b45f07" stroke-width="3" fill="none">
+            <path d="M70 40 h60 m0 0 l-10 -7 m10 7 l-10 7"/>
+            <path d="M210 40 h60 m0 0 l-10 -7 m10 7 l-10 7"/>
+            <path d="M350 40 h60 m0 0 l-10 -7 m10 7 l-10 7"/>
+            <text x="70" y="30" font-family="IBM Plex Mono" font-size="13" font-weight="700" fill="#b45f07" stroke="none">поле E →</text>
+          </g>
+          <g id="driftElectrons"></g>
+          <text x="26" y="146" font-family="IBM Plex Mono" font-size="12" fill="#41597a">e⁻ дрейфують ← повільно</text>
+          <text x="330" y="146" font-family="IBM Plex Mono" font-size="12" fill="#41597a">струм I → миттєво</text>
+        </svg>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn copper" id="driftBtn">Увімкнути поле ⚡</button>
+          <span class="state-chip" id="driftState">Поле вимкнене — хаотичний рух</span>
+        </div>
+        <p class="note" style="margin-top:12px">Дрейфова швидкість електронів — лише <b>~0,1 мм/с</b>, але поле поширюється зі швидкістю світла, тому лампа спалахує миттєво.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 02 СИЛА СТРУМУ ======================= -->
+<section id="s2">
+  <div class="sec-head reveal"><span class="sec-num">02</span><h2>Сила струму. Ампер</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Сила струму показує, <b>скільки заряду</b> проходить через поперечний переріз провідника <b>за одиницю часу</b>.</p>
+
+  <div class="cols">
+    <div>
+      <div class="def reveal">
+        <h3>Формула та одиниця</h3>
+        <p style="font-family:var(--mono);font-size:1.5rem;font-weight:700;text-align:center;padding:10px 0">I = q ⁄ t</p>
+        <p><b>1 ампер (А)</b> = 1 кулон за 1 секунду. Це велика величина: через ліхтарик тече ~0,3 А, а смертельним для людини є вже ~0,1 А!</p>
+        <p class="note" style="margin-top:8px">1 мА = 10⁻³ А · 1 мкА = 10⁻⁶ А</p>
+      </div>
+      <div class="def reveal" style="--d:.1s">
+        <h3>Андре-Марі Ампер</h3>
+        <p>Французький фізик, «Ньютон електрики». Встановив взаємодію струмів (1820). На його честь названо одиницю сили струму, а на Місяці є кратер Ампера.</p>
+      </div>
+    </div>
+
+    <div class="lab reveal" style="--d:.15s">
+      <div class="lab-head"><span class="lab-tag">ЛАБ 2.1</span><strong>Калькулятор I = q ⁄ t</strong></div>
+      <div class="lab-body">
+        <div class="ctrl">
+          <label>Заряд q <b><span id="qOut">24</span> Кл</b></label>
+          <input type="range" id="qIn" min="2" max="120" step="2" value="24" style="--acc:#e07a12">
+        </div>
+        <div class="ctrl">
+          <label>Час t <b><span id="tOut">6</span> с</b></label>
+          <input type="range" id="tIn" min="1" max="24" step="1" value="6">
+        </div>
+        <p style="font-family:var(--mono);font-size:1.05rem;background:var(--copper-pale);border:1px dashed var(--copper);padding:12px 14px">
+          I = <span id="qOut2">24</span> Кл ⁄ <span id="tOut2">6</span> с = <b style="color:var(--copper-deep)"><span id="iCalc">4,00</span> А</b>
+        </p>
+        <p class="note" style="margin-top:10px">🔋 Порівняння: <b id="iCompare">зарядка ноутбука</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 ЕРС ======================= -->
+<section id="s3">
+  <div class="sec-head reveal"><span class="sec-num">03</span><h2>Електрорушійна сила (ЕРС)</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Щоб струм не згасав, хтось має «підіймати» заряди всередині джерела проти сил поля. Цю роботу виконують <b>сторонні сили</b> — хімічні в батарейці, електромагнітні в генераторі.</p>
+
+  <div class="cols">
+    <div>
+      <div class="def reveal">
+        <h3>Означення</h3>
+        <p style="font-family:var(--mono);font-size:1.5rem;font-weight:700;text-align:center;padding:8px 0">ε = A<sub>стор</sub> ⁄ q</p>
+        <p><b>ЕРС</b> — фізична величина, що дорівнює роботі сторонніх сил із переміщення одиничного додатного заряду всередині джерела. Одиниця — <b>вольт (В)</b>: 1 В = 1 Дж/Кл.</p>
+      </div>
+      <div class="warn reveal" style="--d:.1s">
+        <h3>⚠ Типова помилка</h3>
+        <p>ЕРС — це <b>не сила</b>! Це енергетична характеристика джерела («енергія на один заряд»). Сила в назві — історична випадковість.</p>
+      </div>
+      <div class="def reveal" style="--d:.2s">
+        <h3>Джерела ЕРС</h3>
+        <p>🔋 гальванічні елементи (1,5 В) · 🚗 акумулятор (12 В) · ⚙️ генератори · ☀️ сонячні панелі · 🧬 <b>біологічні</b>: мембранний потенціал клітини ≈ 70 мВ — власна «батарейка» вашого тіла.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:.15s">
+      <div class="analogy">
+        <figure class="acard">
+          <svg viewBox="0 0 260 200">
+            <path d="M40 40 H220 V160 H40 Z" fill="none" stroke="#b9d7f2" stroke-width="16" stroke-linejoin="round"/>
+            <path class="e-flow flow-slow" d="M40 40 H220 V160 H40 Z" fill="none" stroke="#0e6fd8" stroke-width="6"/>
+            <circle cx="40" cy="100" r="24" fill="#fff" stroke="#0f2440" stroke-width="3"/>
+            <g class="spin" stroke="#0e98b4" stroke-width="4" stroke-linecap="round">
+              <line x1="40" y1="100" x2="40" y2="82"/><line x1="40" y1="100" x2="56" y2="109"/><line x1="40" y1="100" x2="24" y2="109"/>
+            </g>
+            <circle cx="40" cy="100" r="4" fill="#0f2440"/>
+            <text x="74" y="105" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#0f2440">НАСОС</text>
+            <rect x="110" y="30" width="60" height="20" fill="#fff" stroke="#0f2440" stroke-width="2"/>
+            <text x="118" y="24" font-family="IBM Plex Mono" font-size="11" fill="#41597a">звуження</text>
+            <text x="196" y="185" font-family="IBM Plex Mono" font-size="12" fill="#0e6fd8">вода →</text>
+          </svg>
+          <figcaption>Гідравлічне коло: насос створює різницю тисків Δp</figcaption>
+        </figure>
+        <div class="eq">=</div>
+        <figure class="acard">
+          <svg viewBox="0 0 260 200">
+            <path d="M40 40 H220 V160 H40 Z" fill="none" stroke="#0f2440" stroke-width="4" stroke-linejoin="round"/>
+            <path class="e-flow flow-slow" d="M40 40 H220 V160 H40 Z" fill="none" stroke="#0e6fd8" stroke-width="6"/>
+            <line x1="22" y1="88" x2="58" y2="88" stroke="#e07a12" stroke-width="5"/>
+            <line x1="30" y1="112" x2="50" y2="112" stroke="#0f2440" stroke-width="8"/>
+            <text x="66" y="105" font-family="IBM Plex Mono" font-size="14" font-weight="700" fill="#b45f07">ε</text>
+            <rect x="110" y="30" width="60" height="20" fill="#fff" stroke="#0f2440" stroke-width="3"/>
+            <text x="128" y="24" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#0f2440">R</text>
+            <text x="192" y="185" font-family="IBM Plex Mono" font-size="12" fill="#0e6fd8">e⁻ →</text>
+          </svg>
+          <figcaption>Електричне коло: джерело створює ЕРС ε</figcaption>
+        </figure>
+      </div>
+      <p class="note" style="margin-top:14px">Насос <b>не створює</b> воду — він лише надає їй енергію. Так само джерело не «виробляє» заряди, а надає енергію тим, що вже є в провіднику.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 ЗАКОН ОМА ======================= -->
+<section id="s4">
+  <div class="sec-head reveal"><span class="sec-num">04</span><h2>Закон Ома для повного кола</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Повне коло = джерело з <b>внутрішнім опором r</b> + зовнішнє навантаження <b>R</b>. Струм залежить від ЕРС і <i>сумарного</i> опору. Наведіть курсор на символи формули:</p>
+
+  <div class="big-formula reveal">
+    <span class="sym" data-tip="Сила струму в колі, ампери">I</span>
+    <span class="op">=</span>
+    <span class="frac">
+      <span class="sym" data-tip="ЕРС джерела, вольти">ε</span>
+      <span class="den"><span class="sym" data-tip="Зовнішній опір, оми">R</span> <span class="op" style="font-size:1.4rem">+</span> <span class="sym" data-tip="Внутрішній опір джерела, оми">r</span></span>
+    </span>
+  </div>
+  <div class="legend reveal">
+    <span><b>ε</b> — ЕРС джерела, В</span>
+    <span><b>R</b> — зовнішній опір, Ом</span>
+    <span><b>r</b> — внутрішній опір, Ом</span>
+    <span><b>I</b> — сила струму, А</span>
+    <span><b>U = ε − I·r</b> — напруга на клемах</span>
+  </div>
+
+  <div class="sim-panel reveal" id="simPanel">
+    <div class="sim-grid">
+      <div>
+        <div class="sim-circuit-wrap">
+          <svg id="simCircuit" viewBox="0 0 600 420" role="img" aria-label="Повне електричне коло: джерело з внутрішнім опором, реостат, амперметр, ключ">
+            <defs>
+              <filter id="blurF" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <!-- heat glow behind R -->
+            <rect id="heatGlow" x="245" y="50" width="110" height="40" fill="#ff5533" opacity="0" filter="url(#blurF)"/>
+            <!-- wires -->
+            <g class="wire">
+              <path d="M70 70 H250"/><path d="M350 70 H530"/>
+              <path d="M530 70 V184"/><path d="M530 236 V350"/>
+              <path d="M530 350 H330"/><path d="M250 350 H70"/>
+              <path d="M70 70 V120"/><path d="M70 120 H170 V184"/>
+              <path d="M170 236 V300 H70"/>
+              <path d="M70 190 V190"/><path d="M70 214 V246"/><path d="M70 276 V350"/>
+              <path d="M70 120 V190"/>
+            </g>
+            <!-- electron flow -->
+            <path id="simFlow" class="e-flow" d="M70 70 H530 V350 H70 Z" fill="none" stroke="#8fe3f2" stroke-width="6" opacity=".9"/>
+            <!-- battery -->
+            <line x1="46" y1="190" x2="94" y2="190" stroke="#e07a12" stroke-width="6"/>
+            <line x1="58" y1="214" x2="82" y2="214" stroke="#dfe9f6" stroke-width="10"/>
+            <text x="100" y="186" font-family="IBM Plex Mono" font-size="17" font-weight="700" fill="#ffd9a3">+</text>
+            <text x="100" y="224" font-family="IBM Plex Mono" font-size="19" font-weight="700" fill="#dfe9f6">−</text>
+            <text x="20" y="208" font-family="IBM Plex Mono" font-size="22" font-weight="700" fill="#ffd9a3">ε</text>
+            <!-- internal r -->
+            <rect x="61" y="246" width="18" height="30" fill="#13253d" stroke="#0e98b4" stroke-width="3"/>
+            <text x="30" y="268" font-family="IBM Plex Mono" font-size="17" font-weight="700" fill="#8fe3f2">r</text>
+            <!-- rheostat R -->
+            <rect x="250" y="56" width="100" height="28" fill="#13253d" stroke="#e07a12" stroke-width="3"/>
+            <path d="M268 34 L332 78" stroke="#8fe3f2" stroke-width="3"/>
+            <path d="M332 78 l-14 -2 m14 2 l-4 -13" stroke="#8fe3f2" stroke-width="3" fill="none"/>
+            <text x="292" y="26" font-family="IBM Plex Mono" font-size="19" font-weight="700" fill="#ffd9a3">R</text>
+            <!-- ammeter -->
+            <circle cx="530" cy="210" r="26" fill="#13253d" stroke="#8fe3f2" stroke-width="3"/>
+            <text x="530" y="218" text-anchor="middle" font-family="IBM Plex Mono" font-size="20" font-weight="700" fill="#8fe3f2">A</text>
+            <!-- voltmeter -->
+            <circle cx="170" cy="210" r="26" fill="#13253d" stroke="#ffd9a3" stroke-width="3"/>
+            <text x="170" y="218" text-anchor="middle" font-family="IBM Plex Mono" font-size="20" font-weight="700" fill="#ffd9a3">V</text>
+            <!-- switch K -->
+            <g id="simSwitchG" style="cursor:pointer">
+              <circle cx="330" cy="350" r="6" fill="#dfe9f6"/><circle cx="250" cy="350" r="6" fill="#dfe9f6"/>
+              <line class="simLever" x1="330" y1="350" x2="252" y2="350" stroke="#e07a12" stroke-width="6" stroke-linecap="round"/>
+              <text x="282" y="392" font-family="IBM Plex Mono" font-size="16" font-weight="700" fill="#dfe9f6">K</text>
+              <rect x="235" y="320" width="115" height="70" fill="transparent"/>
+            </g>
+            <!-- sparks -->
+            <g class="spark" fill="#ffe066">
+              <path d="M96 200 l10 -6 -4 10 12 -4 -16 14 3 -10 -10 4 z"/>
+              <path d="M50 236 l-8 8 6 2 -8 10 14 -10 -6 -2 8 -6 z"/>
+            </g>
+            <!-- current direction -->
+            <path d="M430 62 l16 8 -16 8" fill="none" stroke="#ffd9a3" stroke-width="3"/>
+            <text x="408" y="52" font-family="IBM Plex Mono" font-size="15" font-weight="700" fill="#ffd9a3">I</text>
+            <text x="420" y="100" font-family="IBM Plex Mono" font-size="11" fill="#7f95b4">e⁻ — протилежно</text>
+          </svg>
+        </div>
+        <div class="sim-state">
+          <button class="btn copper" id="simSwitchBtn">Розімкнути ключ K</button>
+          <span class="mode-chip ok" id="modeChip">НОРМАЛЬНИЙ РЕЖИМ</span>
+        </div>
+        <div class="sim-alert" id="simAlert">⚡ <b>КОРОТКЕ ЗАМИКАННЯ!</b> R → 0, струм обмежує лише внутрішній опір: <b>I<sub>кз</sub> = ε ⁄ r</b>. У реальному житті — перегрів, іскри, пожежа. Саме тому кола захищають запобіжниками.</div>
+      </div>
+
+      <div>
+        <div class="ctrl">
+          <label>ЕРС джерела ε <b><span id="eOut">12,0</span> В</b></label>
+          <input type="range" id="eIn" min="1.5" max="24" step="0.5" value="12">
+        </div>
+        <div class="ctrl">
+          <label>Зовнішній опір R <b><span id="rOut">4,0</span> Ом</b></label>
+          <input type="range" id="rLoad" min="0" max="40" step="0.5" value="4">
+        </div>
+        <div class="ctrl">
+          <label>Внутрішній опір r <b><span id="riOut">0,4</span> Ом</b></label>
+          <input type="range" id="rInt" min="0.1" max="10" step="0.1" value="0.4">
+        </div>
+        <div class="presets">
+          <button class="preset" data-e="1.5" data-r="0.3" data-l="8">🔦 Батарейка АА</button>
+          <button class="preset" data-e="4.5" data-r="1.2" data-l="12">🏮 Ліхтарик 4,5 В</button>
+          <button class="preset" data-e="12" data-r="0.4" data-l="4">🚗 Акумулятор + фара</button>
+          <button class="preset" data-e="24" data-r="2" data-l="20">🔌 Лабораторний блок</button>
+        </div>
+
+        <div class="gauges">
+          <div class="gauge">
+            <small>Амперметр</small>
+            <svg viewBox="0 0 120 78" style="width:100%">
+              <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="#2a4060" stroke-width="3"/>
+              <g id="aTicks" stroke="#7f95b4" stroke-width="2"></g>
+              <line id="aNeedle" class="needle" x1="60" y1="62" x2="60" y2="22" stroke="#ff7043" stroke-width="3"/>
+              <circle cx="60" cy="62" r="4" fill="#ffd9a3"/>
+            </svg>
+            <span class="gscale" id="aScale">0–2 А</span>
+          </div>
+          <div class="gauge">
+            <small>Вольтметр</small>
+            <svg viewBox="0 0 120 78" style="width:100%">
+              <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="#2a4060" stroke-width="3"/>
+              <g id="vTicks" stroke="#7f95b4" stroke-width="2"></g>
+              <line id="vNeedle" class="needle" x1="60" y1="62" x2="60" y2="22" stroke="#8fe3f2" stroke-width="3"/>
+              <circle cx="60" cy="62" r="4" fill="#ffd9a3"/>
+            </svg>
+            <span class="gscale">0–25 В</span>
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile"><small>Сила струму I</small><div class="val"><span id="iVal">2,73</span><i>А</i></div></div>
+          <div class="tile"><small>Напруга на клемах U</small><div class="val cyan"><span id="uVal">10,9</span><i>В</i></div></div>
+          <div class="tile"><small>Потужність навантаження P</small><div class="val"><span id="pVal">29,7</span><i>Вт</i></div></div>
+          <div class="tile"><small>ККД джерела η</small><div class="val cyan"><span id="effVal">91</span><i>%</i></div></div>
+        </div>
+
+        <div class="graph-wrap">
+          <p>Зовнішня характеристика джерела · U = ε − I·r</p>
+          <canvas id="uiGraph"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 БЕЗПЕКА ======================= -->
+<section id="s5">
+  <div class="sec-head reveal"><span class="sec-num">05</span><h2>Коротке замикання та безпека</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Якщо R → 0, увесь опір кола зводиться до внутрішнього: <b style="font-family:var(--mono)">I<sub>кз</sub> = ε ⁄ r</b>. Струм зростає у десятки разів — провідники плавляться. Для людини «коротким замиканням» може стати дотик до оголеного дрота.</p>
+
+  <div class="cols">
+    <div>
+      <div class="def reveal"><h3>Опір тіла людини</h3>
+        <div class="rtable" style="margin-top:10px">
+          <div class="rrow"><span>Суха неушкоджена шкіра</span><div class="bar"><i style="width:100%"></i></div><b>≈ 100 кОм</b></div>
+          <div class="rrow"><span>Волога шкіра</span><div class="bar"><i style="width:14%"></i></div><b>≈ 1–2 кОм</b></div>
+          <div class="rrow"><span>Пошкоджена шкіра / тканини</span><div class="bar"><i style="width:4%"></i></div><b>≈ 300–500 Ом</b></div>
+        </div>
+        <p class="note">Шкала умовна (логарифмічна): волога шкіра проводить у ~100 разів краще!</p>
+      </div>
+      <div class="def reveal" style="--d:.1s"><h3>Дія струму на організм (змінний, шлях «рука–рука»)</h3>
+        <ul class="effects" style="margin-top:10px">
+          <li><span class="ma" style="color:var(--green)">0,5–2 мА</span> поріг відчуття — легке поколювання</li>
+          <li><span class="ma" style="color:var(--copper-deep)">2–10 мА</span> боляче, м'язи «не відпускають»</li>
+          <li><span class="ma" style="color:#e05a12">10–100 мА</span> порушення дихання, аритмія</li>
+          <li><span class="ma" style="color:var(--red)">≥ 100 мА</span> фібриляція серця — смертельно</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lab reveal" style="--d:.15s">
+      <div class="lab-head"><span class="lab-tag">ЛАБ 5.1</span><strong>Струм через тіло: I = U ⁄ R</strong></div>
+      <div class="lab-body body-sim">
+        <div>
+          <div class="ctrl">
+            <label>Напруга дотику U <b><span id="uBodyOut">12</span> В</b></label>
+            <input type="range" id="uBody" min="6" max="230" step="1" value="12">
+          </div>
+          <div class="cond-btns">
+            <button class="cond active" data-r="100000">✋ Суха шкіра</button>
+            <button class="cond" data-r="1500">💧 Волога шкіра</button>
+            <button class="cond" data-r="500">🩹 Пошкоджена</button>
+          </div>
+          <p class="note">Шлях струму «рука–рука» проходить через серце — найнебезпечніший.</p>
+        </div>
+        <div>
+          <div class="verdict v-safe" id="verdictBox">
+            <small style="font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase">Струм через тіло</small>
+            <div class="big" id="iBody">0,12 мА</div>
+            <p id="verdictTxt">Не відчувається. Безпечно.</p>
+          </div>
+          <div class="ecg-box">
+            <svg viewBox="0 0 600 60" style="width:100%;display:block" preserveAspectRatio="none">
+              <g class="ecg-move" id="ecgMove">
+                <path id="ecgPath" d="" fill="none" stroke="#3ddc84" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 06 МЕДИЦИНА ======================= -->
+<section id="s6">
+  <div class="sec-head reveal"><span class="sec-num">06</span><h2>Де це в медицині?</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Постійний струм — робочий інструмент медика. Розгорніть картки:</p>
+
+  <div class="acc">
+    <div class="acc-item reveal">
+      <button class="acc-head" aria-expanded="false"><span class="n">01</span><span class="t">Гальванотерапія та лікарський електрофорез</span><span class="tag proc">Процедура</span><span class="plus">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        Через електроди на шкіру подають постійний струм малої сили (до 50 мА) при напрузі 30–80 В. У полі заряджені молекули ліків рухаються в тканини — «укол без голки». За законом Ома: зі зниженням опору шкіри під дією струму сила струму зростає, тому дозу контролює медпрацівник.
+        <div class="stats"><span>U = 30–80 В</span><span>I ≤ 50 мА</span><span>іони ліків рухає поле</span></div>
+      </div></div>
+    </div>
+    <div class="acc-item reveal" style="--d:.05s">
+      <button class="acc-head" aria-expanded="false"><span class="n">02</span><span class="t">Дефібриляція</span><span class="tag emerg">Невідкладно</span><span class="plus">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        При фібриляції серце «тремтить» замість того, щоб скорочуватися. Дефібрилятор за частки секунди пропускає через грудну клітку потужний імпульс (енергія 200–360 Дж, струм у кілька амперів) — усі клітини міокарда одночасно «скидаються», і водій ритму відновлює нормальну роботу.
+        <div class="stats"><span>E ≈ 200–360 Дж</span><span>розряд ~10 мс</span><span>I — кілька А</span></div>
+      </div></div>
+    </div>
+    <div class="acc-item reveal" style="--d:.1s">
+      <button class="acc-head" aria-expanded="false"><span class="n">03</span><span class="t">ЕКГ — електрокардіографія</span><span class="tag diag">Діагностика</span><span class="plus">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        Серце — генератор біо-ЕРС: робочі клітини створюють на поверхні тіла різницю потенціалів ~1–2 мВ. Електроди лише реєструють її в 12 відведеннях — зовнішнє джерело струму не потрібне. Це пряме застосування понять ЕРС і напруги.
+        <div class="stats"><span>сигнал 1–2 мВ</span><span>12 відведень</span><span>без зовнішнього струму</span></div>
+      </div></div>
+    </div>
+    <div class="acc-item reveal" style="--d:.15s">
+      <button class="acc-head" aria-expanded="false"><span class="n">04</span><span class="t">Електробезпека в лікувальному закладі</span><span class="tag safe">Безпека</span><span class="plus">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        У пацієнта шкіра часто волога, з гелями й електродами — опір падає до одиниць кілоом, тож навіть «безпечні» 12 В можуть дати відчутний струм. Медобладнання обов'язково заземлюють, використовують розділювальні трансформатори та ПЗВ (пристрої захисного відключення), що розривають коло за витоку струму.
+        <div class="stats"><span>волога шкіра ~1 кОм</span><span>100 мА — летально</span><span>заземлення + ПЗВ</span></div>
+      </div></div>
+    </div>
+    <div class="acc-item reveal" style="--d:.2s">
+      <button class="acc-head" aria-expanded="false"><span class="n">05</span><span class="t">Біологічна ЕРС: мембранний потенціал</span><span class="tag phys">Фізіологія</span><span class="plus">+</span></button>
+      <div class="acc-panel"><div class="acc-body">
+        Кожна клітина має власну «батарейку»: Na⁺/K⁺-насос (білок-«помпа», що витрачає АТФ) перекачує іони та створює на мембрані потенціал ≈ −70 мВ. Нервовий імпульс — це хвиля іонного струму, що біжить по аксону. Тож закон Ома працює і всередині вашого тіла.
+        <div class="stats"><span>≈ 70 мВ на мембрані</span><span>Na⁺/K⁺-насос</span><span>іонні струми</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 07 ТЕСТ ======================= -->
+<section id="s7">
+  <div class="sec-head reveal"><span class="sec-num">07</span><h2>Перевірте себе</h2><span class="sec-rule"></span></div>
+  <p class="lead reveal">Шість запитань — миттєвий зворотний зв'язок і пояснення до кожного.</p>
+
+  <div class="quiz reveal">
+    <div class="quiz-top">
+      <div class="dots" id="qDots"></div>
+      <span class="q-count" id="qCount">1 / 6</span>
+    </div>
+    <div class="quiz-body" id="quizBody"></div>
+    <div class="quiz-foot"><button class="btn copper" id="qNext" disabled>Далі →</button></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FORMULAS BAND ======================= -->
+<div class="fband">
+  <h2>Шпаргалка: <em>шість формул уроку</em></h2>
+  <div class="fchips">
+    <div class="fchip"><div class="f">I = q ⁄ t</div><small>Сила струму</small></div>
+    <div class="fchip"><div class="f">ε = A ⁄ q</div><small>ЕРС джерела</small></div>
+    <div class="fchip"><div class="f">I = ε ⁄ (R + r)</div><small>Закон Ома для повного кола</small></div>
+    <div class="fchip"><div class="f">U = ε − I·r</div><small>Напруга на клемах</small></div>
+    <div class="fchip"><div class="f">I<sub>кз</sub> = ε ⁄ r</div><small>Струм короткого замикання</small></div>
+    <div class="fchip"><div class="f">P = I²·R</div><small>Потужність на навантаженні</small></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>⚡ Постійний електричний струм</h4>
+      <p style="font-size:.92rem;max-width:46ch">Інтерактивний урок фізики для студентів 1 курсу медичного коледжу. Теорія, симуляції та медичні застосування — все на одній сторінці.</p>
+      <p style="margin-top:14px;font-family:var(--mono);font-size:.8rem;color:var(--copper-light)">Підготував: Анікушин Роман Сергійович,<br>викладач фізики і астрономії</p>
+    </div>
+    <div>
+      <h4>Навігація уроку</h4>
+      <a href="#s1">01 · Електричний струм</a>
+      <a href="#s2">02 · Сила струму</a>
+      <a href="#s3">03 · Електрорушійна сила</a>
+      <a href="#s4">04 · Закон Ома для повного кола</a>
+      <a href="#s5">05 · Безпека</a>
+      <a href="#s6">06 · У медицині</a>
+      <a href="#s7">07 · Тест</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Фізика і астрономія · розділ «Постійний струм»</span>
+    <span>Навчальний матеріал · 2025/2026 н.р.</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fnum=(v,d=2)=>v.toFixed(d).replace('.',',');
+const fa=v=>v>=100?fnum(v,0):v>=10?fnum(v,1):fnum(v,2);
+
+/* ---------- topbar shadow ---------- */
+addEventListener('scroll',()=>$('#topbar').classList.toggle('scrolled',scrollY>8));
+
+/* ---------- ticker duplicate ---------- */
+const tt=$('#tickerTrack'); tt.innerHTML+=tt.innerHTML;
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- hero switch ---------- */
+$('#heroSwitch').addEventListener('click',()=>$('#heroCircuit').classList.toggle('open'));
+
+/* ---------- drift lab ---------- */
+(function(){
+  const g=$('#driftElectrons'), svg=$('#driftSvg'), N=26, els=[];
+  for(let i=0;i<N;i++){
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('r','4.5'); c.setAttribute('fill','#0e6fd8');
+    g.appendChild(c);
+    els.push({el:c,x:30+Math.random()*460,y:30+Math.random()*90,ph:Math.random()*6.28,sp:1+Math.random()*2});
+  }
+  let on=false, run=true, last=performance.now();
+  new IntersectionObserver(e=>run=e[0].isIntersecting).observe(svg);
+  function loop(t){
+    const dt=Math.min((t-last)/1000,.05); last=t;
+    if(run) els.forEach(p=>{
+      p.x+=(on?-20:0)*dt;
+      if(p.x<24)p.x=496; if(p.x>496)p.x=24;
+      const jy=Math.sin(t/300*p.sp+p.ph)*1.6, jx=Math.cos(t/260*p.sp+p.ph)*1.6;
+      p.el.setAttribute('cx',p.x+jx); p.el.setAttribute('cy',p.y+jy);
+    });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  $('#driftBtn').addEventListener('click',()=>{
+    on=!on; svg.classList.toggle('on',on);
+    $('#driftBtn').textContent=on?'Вимкнути поле':'Увімкнути поле ⚡';
+    const st=$('#driftState');
+    st.textContent=on?'Поле ввімкнене — впорядкований дрейф e⁻':'Поле вимкнене — хаотичний рух';
+    st.classList.toggle('live',on);
+    svg.querySelector('.plate-n').style.opacity=on?1:0;
+    svg.querySelector('.plate-p').style.opacity=on?1:0;
+  });
+})();
+
+/* ---------- q/t calculator ---------- */
+(function(){
+  const q=$('#qIn'),t=$('#tIn');
+  function upd(){
+    const Q=+q.value,T=+t.value,I=Q/T;
+    $('#qOut').textContent=Q; $('#tOut').textContent=T;
+    $('#qOut2').textContent=Q; $('#tOut2').textContent=T;
+    $('#iCalc').textContent=fnum(I);
+    $('#iCompare').textContent= I<0.1?'слуховий апарат':I<1?'зарядка смартфона':I<3?'зарядка ноутбука':I<8?'електричайник':'потужний обігрівач';
+  }
+  q.addEventListener('input',upd); t.addEventListener('input',upd); upd();
+})();
+
+/* ---------- gauges ticks ---------- */
+function buildTicks(id){
+  const g=document.getElementById(id);
+  for(let i=0;i<=10;i++){
+    const a=(-90+i*18)*Math.PI/180;
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',60+40*Math.sin(a)); l.setAttribute('y1',62-40*Math.cos(a));
+    l.setAttribute('x2',60+48*Math.sin(a)); l.setAttribute('y2',62-48*Math.cos(a));
+    g.appendChild(l);
+  }
+}
+buildTicks('aTicks'); buildTicks('vTicks');
+const setNeedle=(id,frac)=>{document.getElementById(id).style.transform=`rotate(${-90+180*Math.min(Math.max(frac,0),1)}deg)`;};
+
+/* ---------- main simulator ---------- */
+const sim={closed:true};
+const eIn=$('#eIn'), rLoad=$('#rLoad'), rInt=$('#rInt');
+const graph=$('#uiGraph');
+
+function niceMax(v){const c=[0.5,1,2,5,10,20,50,100,200,500,1000];for(const x of c)if(x>=v)return x;return 2000;}
+
+function drawGraph(E,r,I,U,closed){
+  const dpr=devicePixelRatio||1,w=graph.clientWidth,h=210;
+  graph.width=w*dpr; graph.height=h*dpr;
+  const x=graph.getContext('2d'); x.scale(dpr,dpr);
+  const L=48,R=14,T=16,B=30,pw=w-L-R,ph=h-T-B;
+  const Isc=E/r, yM=E*1.1, xM=Isc*1.1;
+  const X=i=>L+i/xM*pw, Y=u=>T+(1-u/yM)*ph;
+  x.clearRect(0,0,w,h);
+  x.strokeStyle='rgba(255,255,255,.08)'; x.lineWidth=1;
+  for(let i=1;i<=4;i++){
+    x.beginPath();x.moveTo(L,Y(yM*i/4));x.lineTo(w-R,Y(yM*i/4));x.stroke();
+    x.beginPath();x.moveTo(X(xM*i/4),T);x.lineTo(X(xM*i/4),T+ph);x.stroke();
+  }
+  x.strokeStyle='rgba(255,255,255,.55)';
+  x.beginPath();x.moveTo(L,T);x.lineTo(L,T+ph);x.lineTo(w-R,T+ph);x.stroke();
+  x.fillStyle='#8fa5c2'; x.font='10px IBM Plex Mono';
+  x.fillText(fnum(E,1),8,Y(E)+3); x.fillText('0',L-14,T+ph+4);
+  x.fillText(fa(Isc),X(Isc)-10,T+ph+16);
+  x.fillText('U, В',6,T+8); x.fillText('I, А',w-R-26,T+ph+16);
+  x.strokeStyle='#e07a12'; x.lineWidth=2.5;
+  x.beginPath();x.moveTo(X(0),Y(E));x.lineTo(X(Isc),Y(0));x.stroke();
+  if(closed){
+    x.strokeStyle='rgba(255,255,255,.35)'; x.setLineDash([4,4]); x.lineWidth=1;
+    x.beginPath();x.moveTo(X(I),Y(0));x.lineTo(X(I),Y(U));x.lineTo(L,Y(U));x.stroke();
+    x.setLineDash([]);
+    x.beginPath();x.arc(X(I),Y(U),6,0,6.29);x.fillStyle='#fff';x.fill();
+    x.beginPath();x.arc(X(I),Y(U),6,0,6.29);x.strokeStyle='#e07a12';x.lineWidth=3;x.stroke();
+  }
+}
+
+function simUpdate(){
+  const E=+eIn.value, R=+rLoad.value, r=+rInt.value;
+  $('#eOut').textContent=fnum(E,1); $('#rOut').textContent=fnum(R,1); $('#riOut').textContent=fnum(r,1);
+  const closed=sim.closed;
+  const I=closed?E/(R+r):0;
+  const U=closed?I*R:E;
+  const P=I*U;
+  const eff=(closed&&I>0)?R/(R+r)*100:0;
+  const Isc=E/r;
+  const short=closed&&R<0.5;
+
+  $('#iVal').textContent=fa(I);
+  $('#uVal').textContent=fnum(U,1);
+  $('#pVal').textContent=fa(P);
+  $('#effVal').textContent=closed&&I>0?fnum(eff,0):'—';
+
+  const am=niceMax(I);
+  $('#aScale').textContent='0–'+fa(am)+' А';
+  setNeedle('aNeedle',I/am);
+  setNeedle('vNeedle',U/25);
+
+  const flow=$('#simFlow');
+  if(closed&&I>0.005){
+    flow.style.animationPlayState='running';
+    flow.style.animationDuration=Math.min(Math.max(3/Math.pow(I,0.6),0.25),8)+'s';
+    flow.style.opacity=.9;
+  }else{
+    flow.style.animationPlayState='paused';
+    flow.style.opacity=.15;
+  }
+  $('#heatGlow').setAttribute('opacity',Math.min(P/60,0.9));
+
+  const panel=$('#simPanel'), chip=$('#modeChip'), alertB=$('#simAlert');
+  panel.classList.toggle('short',short);
+  $('#simCircuit').classList.toggle('open',!closed);
+  alertB.classList.toggle('show',short);
+  chip.className='mode-chip '+(short?'bad':closed?'ok':'off');
+  chip.textContent=short?'⚠ КОРОТКЕ ЗАМИКАННЯ':closed?'НОРМАЛЬНИЙ РЕЖИМ':'КОЛО РОЗІМКНЕНЕ · U = ε';
+  $('#simSwitchBtn').textContent=closed?'Розімкнути ключ K':'Замкнути ключ K';
+
+  drawGraph(E,r,I,U,closed);
+}
+[eIn,rLoad,rInt].forEach(el=>el.addEventListener('input',simUpdate));
+$('#simSwitchBtn').addEventListener('click',()=>{sim.closed=!sim.closed;simUpdate();});
+$('#simSwitchG').addEventListener('click',()=>{sim.closed=!sim.closed;simUpdate();});
+$$('.preset').forEach(b=>b.addEventListener('click',()=>{
+  eIn.value=b.dataset.e; rInt.value=b.dataset.r; rLoad.value=b.dataset.l; simUpdate();
+}));
+addEventListener('resize',simUpdate);
+simUpdate();
+
+/* ---------- body current lab ---------- */
+(function(){
+  const u=$('#uBody'); let Rb=100000;
+  const beat='M0 30 H30 L38 30 L44 10 L50 48 L56 30 H90 L96 26 L102 34 L108 30 H150 ';
+  $('#ecgPath').setAttribute('d',beat+beat.replace(/H0 /,'H150 ').replace(/\bH150 $/,'H300 ')+'H300 ');
+  // build two-beat path manually
+  $('#ecgPath').setAttribute('d',
+    'M0 30 H40 L48 30 L54 10 L60 48 L66 30 H110 L118 26 L126 34 L134 30 H150'+
+    ' L190 30 L198 30 L204 10 L210 48 L216 30 H260 L268 26 L276 34 L284 30 H300'+
+    ' L340 30 L348 30 L354 10 L360 48 L366 30 H410 L418 26 L426 34 L434 30 H450'+
+    ' L490 30 L498 30 L504 10 L510 48 L516 30 H560 L568 26 L576 34 L584 30 H600');
+  function upd(){
+    const U=+u.value; $('#uBodyOut').textContent=U;
+    const ImA=U/Rb*1000;
+    $('#iBody').textContent= ImA<0.1? fnum(ImA*1000,0)+' мкА' : ImA<10? fnum(ImA,2)+' мА' : ImA<1000? fnum(ImA,1)+' мА' : fnum(ImA/1000,2)+' А';
+    const box=$('#verdictBox'), txt=$('#verdictTxt'), ecg=$('#ecgMove'), path=$('#ecgPath');
+    let cls,color,dur,msg;
+    if(ImA<0.5){cls='v-safe';color='#3ddc84';dur='2.6s';msg='Не відчувається. Безпечно.';}
+    else if(ImA<2){cls='v-feel';color='#a4d43d';dur='2s';msg='Поріг відчуття — легке поколювання.';}
+    else if(ImA<10){cls='v-pain';color='#e07a12';dur='1.3s';msg='Боляче! М\'язи скорочуються — важко відірватися від дроту.';}
+    else if(ImA<100){cls='v-danger';color='#e0451f';dur='.8s';msg='НЕБЕЗПЕЧНО: порушення дихання і серцевого ритму.';}
+    else{cls='v-fatal';color='#ff2d2d';dur='.45s';msg='СМЕРТЕЛЬНО: фібриляція серця. Тому медтехніку заземлюють!';}
+    box.className='verdict '+cls; txt.textContent=msg;
+    path.setAttribute('stroke',color);
+    ecg.style.setProperty('--ecg-dur',dur);
+  }
+  u.addEventListener('input',upd);
+  $$('.cond').forEach(b=>b.addEventListener('click',()=>{
+    $$('.cond').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); Rb=+b.dataset.r; upd();
+  }));
+  upd();
+})();
+
+/* ---------- accordion ---------- */
+$$('.acc-item').forEach(item=>{
+  const head=item.querySelector('.acc-head'), panel=item.querySelector('.acc-panel');
+  head.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    $$('.acc-item').forEach(i=>{i.classList.remove('open');i.querySelector('.acc-panel').style.maxHeight=null;i.querySelector('.acc-head').setAttribute('aria-expanded','false');});
+    if(!open){item.classList.add('open');panel.style.maxHeight=panel.scrollHeight+'px';head.setAttribute('aria-expanded','true');}
+  });
+});
+
+/* ---------- quiz ---------- */
+const QUESTIONS=[
+ {q:'Фізична величина, що дорівнює заряду, який проходить через поперечний переріз провідника за одиницю часу, — це…',
+  o:['Напруга','Сила струму','Опір','Електрична потужність'],c:1,
+  e:'За означенням I = q ⁄ t. Саме це — сила струму.'},
+ {q:'Оберіть формулу закону Ома для повного кола:',
+  o:['I = U ⁄ R','I = ε·(R + r)','I = ε ⁄ (R + r)','I = U² ⁄ R'],c:2,
+  e:'Струм дорівнює ЕРС, поділеній на повний опір кола — зовнішній і внутрішній.'},
+ {q:'У яких одиницях вимірюється ЕРС?',
+  o:['Амперах (А)','Омах (Ом)','Ватах (Вт)','Вольтах (В)'],c:3,
+  e:'ε = A ⁄ q — робота на одиницю заряду, тобто джоуль на кулон = вольт.'},
+ {q:'Джерело з ЕРС 6 В і внутрішнім опором 1 Ом замкнене на навантаження 5 Ом. Яка сила струму в колі?',
+  o:['1,2 А','1 А','0,83 А','6 А'],c:1,
+  e:'I = ε ⁄ (R + r) = 6 ⁄ (5 + 1) = 1 А.'},
+ {q:'Що показує вольтметр на клемах джерела за розімкненого кола?',
+  o:['Нуль','ЕРС джерела ε','Падіння напруги на r','Довільне значення'],c:1,
+  e:'Струму немає — падіння напруги на внутрішньому опорі I·r = 0, отже U = ε.'},
+ {q:'Струм короткого замикання визначається за формулою:',
+  o:['I = ε ⁄ R','I = ε ⁄ r','I = U·r','I = ε·r'],c:1,
+  e:'При R → 0 залишається лише внутрішній опір: Iкз = ε ⁄ r — саме тому КЗ небезпечне.'}
+];
+let qi=0, score=0, answered=false;
+const qBody=$('#quizBody'), qNext=$('#qNext'), qDots=$('#qDots');
+QUESTIONS.forEach(()=>{const d=document.createElement('span');d.className='dot';qDots.appendChild(d);});
+const dots=$$('#qDots .dot');
+
+function renderQ(){
+  answered=false; qNext.disabled=true;
+  qNext.textContent=qi===QUESTIONS.length-1?'Результат 🏁':'Далі →';
+  $('#qCount').textContent=(qi+1)+' / '+QUESTIONS.length;
+  dots.forEach((d,i)=>d.classList.toggle('cur',i===qi));
+  const Q=QUESTIONS[qi];
+  qBody.innerHTML='<p class="q-text">'+(qi+1)+'. '+Q.q+'</p><div class="opts">'+
+    Q.o.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="key">'+'АБВГ'[i]+'</span>'+o+'</button>').join('')+
+    '</div><div class="expl" id="qExpl"><b>Пояснення:</b> '+Q.e+'</div>';
+  qBody.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    if(answered)return; answered=true;
+    const i=+b.dataset.i, ok=i===Q.c;
+    if(ok){score++;b.classList.add('ok');dots[qi].classList.add('done');}
+    else{b.classList.add('bad');dots[qi].classList.add('fail');qBody.querySelector('[data-i="'+Q.c+'"]').classList.add('ok');}
+    qBody.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    $('#qExpl').classList.add('show');
+    qNext.disabled=false;
+  }));
+}
+qNext.addEventListener('click',()=>{
+  qi++;
+  if(qi<QUESTIONS.length){renderQ();}
+  else{
+    dots.forEach(d=>d.classList.remove('cur'));
+    const grade=score===6?'⚡ Блискуче! Ви — майбутній медик-фізик!':score===5?'Дуже добре! Один крок до ідеалу.':score===4?'Непогано, але повторіть формули.': 'Пройдіть урок іще раз — симулятор вам допоможе!';
+    qBody.innerHTML='<div class="result"><div class="score">'+score+' / 6</div><p class="grade">'+grade+'</p><button class="btn dark" id="qRestart">🔄 Спробувати ще раз</button></div>';
+    $('#qNext').style.visibility='hidden';
+    $('#qRestart').addEventListener('click',()=>{qi=0;score=0;dots.forEach(d=>d.className='dot');$('#qNext').style.visibility='visible';renderQ();});
+  }
+});
+renderQ();
+</script>
+</body>
+</html>
